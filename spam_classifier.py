@@ -19,3 +19,11 @@ def main():
 
     # Bağımlı değişkeni (y) string'den integer'a çeviriyoruz ('1': Spam, '0': Spam Değil)
     y = y.astype(int)
+    # 2. Veri Temizleme ve Ölçeklendirme (Feature Scaling)
+    scaler = StandardScaler()
+    X_scaled = scaler.fit_transform(X)
+
+    # 3. Eğitim ve Test Verisi Olarak Bölme (%80 Eğitim, %20 Test)
+    X_train, X_test, y_train, y_test = train_test_split(
+        X_scaled, y, test_size=0.2, random_state=42
+    )
